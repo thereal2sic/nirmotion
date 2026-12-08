@@ -1,44 +1,47 @@
-# the reference channel style bible (study of latest 20 shorts, 2026-10-30)
-Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, per-video measurements: measure/summary.json,
-30 fps contact sheets: measure/<video>_sheets/ (each sheet = 2 s, 60 frames).
+# מדריך הסגנון לסרטוני אנימציה קצרים
 
-## Format
-- Vertical 1080x1920, 30 fps, 31-78 s (median ~60 s), voice starts at frame 1-4 (no intro, no logo, no outro, no CTA).
-- Voice: one male narrator, fast and steady: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
-- Loudness -14 LUFS integrated, LRA ~2.4 LU (heavily compressed). Music/SFX bed under voice only ~5-10 dB below speech.
-- Captions: one word (sometimes 2-3) at a time, white bold sans, thin black outline, lower-middle, hard swaps on each word.
-  (OUR RULE: no captions unless the user asks.)
+## פורמט וקול
 
-## Script formula (20/20 follow it)
-1. **Hook = paradox stated as fact, sentence 1, no setup.** A person did something that sounds dumb/impossible with stakes,
-   or "If you X, you'd Y", or "X is illegal, yet ...". ~10-16 words.
-2. **Setting in 1-2 lines**, present tense, concrete details (time of day, a named everyman, numbers).
-3. **Escalation, 3-6 beats**: others laugh / doubt / mock (short in-character dialogue lines), stakes climb.
-   1-2 exaggeration jokes per video (claim vs reality, "so slow X, and X was ...").
-4. **Mystery beat**: a question or "Wait, ...?" (~1 per video).
-5. **Pivot word "You see,"** (14 of 20 videos) → the real mechanism. Often an everyday analogy
-   ("Ever ...?", "think about the last time ...", "picture your body as ...").
-6. **Ironic payoff** in the last 1-2 sentences, short, lands the twist. Video ends on the last word.
-- Two modes: story mode (third person "he", named everyman, present tense) and "Imagine you're..." second person.
-- Sentences ~13.5 words median, plain spoken English, contractions, no jargon unless explained in the next clause.
+- סרטון אנכי 1080×1920, ב־30 פריימים לשנייה. אורך עיון: 31–78 שניות, חציון כדקה; היעד הרגיל של הסקיל הוא 55–70 שניות.
+- הקריינות מתחילה בפריימים 1–4, ללא פתיח, לוגו, סיום ארוך או קריאה לפעולה, אלא אם התבקשו.
+- קריין יחיד בקצב יציב. נקודת ייחוס להקלטות באנגלית: 3.5–4.1 מילים לשנייה, חציון 3.7. בעברית יש למדוד הקלטה ממשית ולהתאים את התסריט.
+- במקור המדידות נצפו מעט הפסקות: סך הרווחים מעל רבע שנייה קטן משנייה לסרטון. אל תכפה זאת על הגייה טבעית בעברית.
+- נקודת ייחוס לעוצמה: כ־‎−14 LUFS משולב, טווח עוצמה כ־2.4 LU. מוזיקה ואפקטים כ־5–10 dB מתחת לדיבור. בדוק מובנות והיעדר עיוות במקום להעתיק ערכים באופן עיוור.
+- כתוביות רק לפי בקשה. אם מוסיפים: מילה אחת או שתיים־שלוש בכל פעם, גופן עבה בהיר עם קו כהה דק, בחלק התחתון־מרכזי. החלפות מסונכרנות למילים, תמיכה בעברית וכיוון ימין־לשמאל.
 
-## Picture
-- 2D flat cartoon characters (simple outlined faces, thin black outline, flat colors) standing in **3D toon environments**.
-- 3D environments: hand-painted textures, saturated colors, **thin black ink outlines on 3D geometry** (edges + creases),
-  soft depth of field on backgrounds, warm key light + blue/purple shadows, light pools (window light) that also tint the characters.
-- Characters receive scene light/shadow (they are lit, not pure emission), cast ground shadows.
-- Color stats (per video median): lum mean 0.43-0.54, lum std 0.21-0.29, p2 0.03-0.11 (deep darks), p98 0.9-1.0,
-  saturation 0.38-0.65 (very saturated). Lighting changes with story beats (noon -> sunset -> night-blue for the explanation).
-- Every sentence is illustrated literally; props carry the joke (beers, frogs, milk cart).
+## נוסחת התסריט
 
-## Camera / editing (measured)
-- **Hard cuts almost never**: 0-1 per video in 12/20 videos; most "cuts" detected are 4-frame flash effects.
-- Camera holds ~80% of frames (moves < 0.5 px/frame); moves are **ease-out bursts**: peak speed at the first frame of the move,
-  decaying over ~8-10 frames (720p px/frame e.g. 6, 26, 12, 14, 6, 5, 2, 1).
-- Transitions = continuous camera moves: follow an object (bullet, oil stream, ball) from one subject to the next,
-  whip pans with motion blur, fly-through (window/porthole), or a 6-8 frame crossfade dissolve when changing place.
-- Slow push-ins during holds; low camera heights; frequent dutch tilts for drama/falls.
+1. פתח בעובדה שנשמעת מפתיעה או בלתי אפשרית, במשפט הראשון וללא הקדמה. נקודת ייחוס: 10–16 מילים.
+2. תן הקשר במשפט או שניים: זמן, מקום, דמות ופרטים מוחשיים.
+3. בנה הסלמה ב־3–6 שלבים. אפשר לשלב תגובות קצרות של דמויות, ספק או לעג וסיכון שגדל. שלב בדיחה אחת או שתיים רק כשמתאימות לעובדות.
+4. הוסף רגע מסתורין אחד, כמו שאלה קצרה או פרט שלא מסתדר.
+5. עבור למנגנון האמיתי בשפה טבעית, למשל ״הקטע הוא ש...״. הסבר באמצעות חוויה יומיומית או דימוי פשוט.
+6. סיים במשפט או שניים עם תוצאה אירונית או טוויסט. התמונה מסתיימת עם המילה האחרונה, בלי זנב מיותר.
 
-## Effects
-- Muzzle fire, glow/aura bursts, sparkles on impact, splash sprites, speed lines, dust puffs, music notes, stars,
-  light shafts; all flat 2D cartoon sprites composited into the 3D scene.
+אפשר לספר בגוף שלישי על דמות, או בגוף שני: ״דמיינו שאתם...״. שמור על משפטים קצרים ושפה מדוברת. במדידות באנגלית חציון המשפט היה כ־13.5 מילים; אין צורך לכפות את המספר על עברית. הסבר מונח מקצועי מיד כשהוא מופיע.
+
+## שפה חזותית
+
+- דמויות מצוירות שטוחות בתוך סביבה תלת־ממדית. פנים פשוטות עם קווי מתאר וצבעים אחידים.
+- סביבה עם טקסטורות מצוירות, צבעוניות עשירה וקווים כהים דקים על צלליות וקפלי הגאומטריה.
+- עומק שדה רך ברקע, אור מפתח חם וצללים כחולים או סגולים. אור חלון או מקור מקומי משפיע גם על הדמויות.
+- הדמויות מקבלות תאורה ומטילות צל קרקע; הן אינן משטח זוהר אחיד.
+- מדדי עיון: ממוצע בהירות 0.43–0.54; סטיית תקן 0.21–0.29; אחוזון 2 בטווח 0.03–0.11 ואחוזון 98 בטווח 0.9–1.0. רוויה 0.38–0.65. אלה תיאורי מדידות ולא תנאי קבלה קשיחים.
+- התאורה יכולה להשתנות עם הסיפור: צהריים, שקיעה ולילה כחול לרגע ההסבר.
+- תן לכל משפט המחשה ברורה. אביזרים יכולים לשאת את הבדיחה, בלי שהקריינות תתאר מחדש את כל מה שרואים.
+
+## מצלמה ועריכה
+
+במדידות עיון, ב־12 מתוך 20 סרטונים נמצאו רק 0–1 חיתוכים חדים; חלק מהזיהויים היו למעשה הבזק של ארבעה פריימים. תנועה קטנה מ־0.5 פיקסל לפריים הופיעה בכ־80% מהפריימים.
+
+תנועות מהירות נצפו כפרצי ease-out הדועכים במשך כ־8–10 פריימים. דוגמת מהירויות ב־720p: 6, 26, 12, 14, 6, 5, 2, 1 פיקסלים לפריים. לתבניות הסקיל יש גם הגדרות החלקה אחרות; בחר לפי השוט והימנע מקפיצות לא מכוונות.
+
+העדף מעבר שממשיך את הפעולה: מעקב אחרי עצם בין דמויות, תנועה מהירה עם טשטוש, מעבר דרך חלון או המסה של 6–8 פריימים בשינוי מקום. שלב התקרבות איטית בזמן החזקה, גובה מצלמה נמוך והטיה אלכסונית במצבי דרמה כשזה מועיל לקריאות.
+
+## אפקטים
+
+אפשר לשלב הבזקי אור, הילות, נצנוצי פגיעה, נתזים, קווי מהירות, ענני אבק, תווים, כוכבים וקרני אור. אלה כרטיסי אנימציה דו־ממדיים שממוקמים בתוך הסצנה התלת־ממדית. התאם אותם לנושא הסרטון ואל תוסיף אפקט שמסתיר את הסיפור.
+
+## שימוש בחומרי העיון
+
+תמונות ודפי פריימים בתיקיות frames ו־sheets משמשים ללימוד ולבדיקת המראה. הם אינם תוצר לפרסום. צור תוכן, דמויות וקול מקוריים ושמור על הרישיון ועל זכויות הנכסים.
