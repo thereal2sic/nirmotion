@@ -1,22 +1,48 @@
-# "The Bridge That Fell for a Song" — original script v1 (2026-10-30)
-Format: the reference-Clips-style short (~55 s, ~3.7 words/s), the voice, our own characters + story.
-Facts: Broughton Suspension Bridge, Salford, 12 April 1831; 74 men of the 60th Rifle Corps marching four abreast;
-felt the bridge vibrate in time with their steps, found it amusing, some whistled a marching tune and stepped to it;
-a badly forged single bolt in a stay-chain snapped; one end fell 16-18 ft into the River Irwell, about 2 ft deep there;
-nobody killed, 20 injured; British Army then ordered troops to "break step" on bridges. (Wikipedia, Broughton Suspension Bridge)
+# NirMotion — תסריט לדוגמה: השעון שהקדים את כולם
 
-Seventy-four soldiers knocked down an iron bridge just by walking across it.
-It's 1831, and the brand new bridge over the river is the pride of the whole town.
-The men are marching home four across, every boot hitting the planks at the exact same moment.
-Halfway over, the bridge starts bouncing under their feet.
-A normal person would slow down, but these guys think it's hilarious.
-Somebody starts whistling a marching tune, and the whole column stomps along to it, a little harder every step.
-The bounce gets bigger, the chains start groaning, and nobody wants to be the one who breaks step.
-Then a single bolt snaps, and the whole end of the bridge drops into the river.
-Luckily, the river was only two feet deep.
-Unluckily, the river was only two feet deep.
-You see, every bridge has a rhythm it naturally likes to sway at.
-Ever pushed a kid on a swing? Each push is tiny, but if they all land at just the right moment, the swing goes higher and higher.
-Seventy-four men stepping together were pushing that bridge like a swing.
-Nobody died, but the army made a rule: never cross a bridge in step.
-So now, the best drilled soldiers in the world cross every bridge like a crowd of tourists.
+דוגמה בדיונית מקורית לתרגול מבנה סיפורי. זה אינו אירוע היסטורי או הסבר מדעי, ואין להציג אותו ככזה. משך יעד: כדקה, לפי מהירות הקריינות וההפסקות. הטקסט אינו מסונכרן מראש לקומפוזיציית ההדגמה; יש לבנות לו תזמון וסצנות חדשים.
+
+## תסריט קריינות
+
+בעיירה קטנה היה שעון אחד שאף פעם לא איחר. הוא פשוט הקדים בשעה.
+
+בכל בוקר כולם רצו לכיכר. האופה הוציא לחם לפני שהבצק תפח, הספר פתח את החנות עם קצף גילוח על הפרצוף, וראש העיר הגיע לנאום מול שורה מסודרת של יונים.
+
+יום אחד ילד שאל את השען למה הוא לא מתקן את השעון.
+
+השען הצביע על הכיכר. ״תראה כמה כולם זריזים עכשיו.״
+
+אז הילד סובב את המחוגים עוד שעה קדימה.
+
+למחרת האופה הגיע בחושך, הספר הביא כרית, וראש העיר נאם ליונים שישנו.
+
+בצהריים כולם התאספו אצל השען ודרשו לדעת מה התקלקל.
+
+״כלום״, אמר הילד. ״רק ניסיתי לעזור לכם להגיע עוד יותר מוקדם.״
+
+השען שתק רגע. אחר כך פתח את השעון וכיוון אותו לזמן הנכון.
+
+למחרת כולם איחרו בחמש דקות.
+
+אבל בפעם הראשונה מזה שנים, הם הגיעו עם לחם מוכן.
+
+## תכנון סצנות
+
+| חלק | המחשה אפשרית |
+|---|---|
+| פתיחה | כיכר צבעונית, מגדל שעון ומחוג שקופץ קדימה |
+| הסלמה | שלוש דמויות ממהרות, כל אחת עם תוצאה משעשעת אחרת |
+| שאלה | תקריב הילד מול השען ושוט נגדי לכיכר |
+| שינוי | יד מסובבת מחוג; מעבר מיום לחושך |
+| תוצאה | אותן שלוש דמויות במצב מוגזם יותר |
+| פתרון | השען מכוון את השעון, בלי כתוביות כברירת מחדל |
+| סיום | האופה מגיע בשקט עם לחם מוכן; חזרה לכיכר מהפתיחה |
+
+## הוראות הפקה
+
+- הקלט קריינות בעברית ובנה words.json לפני נעילת אורכי השוטים.
+- צור דמויות, אביזרים ותנוחות משלך באמצעות התבניות.
+- תן לבדיחות לנחות בתמונה; אין צורך להוסיף טקסט על המסך.
+- השתמש במוזיקה מקורית ועדינה והנמך אותה בזמן הדיבור.
+- הראה פריימים לבדיקה לפני רינדור מלא ובדוק סנכרון, קריאות וצללים.
+- עבור סיפור עובדתי אחר, הוסף מקורות ובדוק כל טענה לפני כתיבת התסריט.
