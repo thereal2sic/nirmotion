@@ -1,33 +1,131 @@
-# Claude Animated Shorts
+# 🎬 סרטוני אנימציה עם Claude — בעברית
 
-The free Claude skill from the video **"How to Make Viral Animated Shorts Using Claude (Full Workflow)"**.
+סקיל חינמי ופתוח ליצירת סרטוני סיפור קצרים: דמויות דו־ממדיות בעולם תלת־ממדי צבעוני, תנועות מצלמה, קריינות, מוזיקה ואפקטים.
 
-It makes 55-70 s vertical animated story shorts: 2D characters in a colourful 3D world, with ink outlines, a painted town, lens blur, gliding cameras, a march score and sound effects. Everything is rendered with three.js inside Remotion on your own PC, with no AI video generator.
+**מה זה סקיל?** קובץ הוראות ותבניות ש־Claude Code קורא כדי לבצע משימה. מתקינים פעם אחת, ואז מבקשים סרטון בשפה רגילה.
 
-Proven on **The Bridge That Fell for a Song**, a 67 s short about the 1831 Broughton bridge.
+הסקיל כולל מדריך והוראות הפעלה בעברית, תבניות אנימציה וכלים לעיבוד אודיו.
 
-## What's inside
-| Path | What it is |
+## מה אפשר ליצור?
+
+סרטון אנכי באורך כ־55–70 שניות ל־Reels, ל־TikTok או ל־YouTube Shorts: סיפור היסטורי, הסבר מדעי או רעיון מקורי. האנימציה נוצרת בקוד בעזרת Three.js ו־Remotion ומרונדרת במחשב שלכם. אין צורך במנוע ליצירת וידאו באמצעות בינה מלאכותית.
+
+ברירת המחדל בגרסה הזו היא שיחה ותסריט בעברית. אפשר לבקש גם שפה אחרת.
+
+## האם זה באמת בחינם?
+
+**הורדת הסקיל, הקוד והתיעוד — בחינם וללא הרשמה לריפו.** מותר לשנות ולהפיץ את הקוד בהתאם לרישיון MIT.
+
+השימוש ב־Claude Code דורש גישה מתאימה ועשוי להיות בתשלום. שירות קריינות חיצוני הוא לבחירתכם ועלול לעלות כסף; אפשר להשתמש בהקלטה שלכם. ל־Remotion יש תנאי רישוי משלו, ויש לבדוק את התאמתם לשימוש שלכם. זמני הרינדור תלויים במחשב.
+
+## לפני שמתחילים
+
+התקינו מהאתרים הרשמיים:
+
+- [Claude Code](https://code.claude.com/docs/en/overview) — הכלי שיפעיל את הסקיל.
+- [Git](https://git-scm.com/downloads) — להורדת הריפו ולעדכונים.
+- [Node.js](https://nodejs.org/) — גרסת LTS המתאימה לגרסת Remotion שתותקן.
+- [Python 3](https://www.python.org/downloads/) — לעיבוד אודיו ולבדיקות.
+- [FFmpeg](https://ffmpeg.org/download.html) — לחיבור וידאו ואודיו.
+
+אפשר לבדוק בטרמינל שהכלים זמינים:
+
+~~~bash
+claude --version
+git --version
+node --version
+npm --version
+python3 --version
+ffmpeg -version
+~~~
+
+ב־Windows ייתכן שפקודת Python היא `python` או `py -3` במקום `python3`.
+
+## התקנת הסקיל
+
+### במק או בלינוקס
+
+פתחו טרמינל והדביקו:
+
+~~~bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/thereal2sic/claude-animated-shorts-he.git ~/.claude/skills/cartoon-3d-short
+~~~
+
+### ב־Windows עם PowerShell
+
+~~~powershell
+New-Item -ItemType Directory -Force -Path "$HOME/.claude/skills" | Out-Null
+git clone https://github.com/thereal2sic/claude-animated-shorts-he.git "$HOME/.claude/skills/cartoon-3d-short"
+~~~
+
+הסקיל מותקן ברמת המשתמש, כך שהוא זמין גם בפרויקטים אחרים. פתחו מחדש את Claude Code אחרי ההתקנה.
+
+**כבר קיימת תיקייה בשם הזה?** אל תדרסו אותה. אם זו התקנה של הריפו הזה, עדכנו לפי הסעיף בהמשך. אם זה סקיל אחר או הגרסה המקורית, גַּבּוּ אותו והעבירו אותו מחוץ לתיקיית הסקילים לפני ההתקנה.
+
+### התקנה ללא Git
+
+לחצו בראש הריפו על **Code → Download ZIP**, חלצו את הקובץ והעתיקו את תוכן התיקייה אל:
+
+- מק ולינוקס: `~/.claude/skills/cartoon-3d-short/`
+- Windows: `%USERPROFILE%\.claude\skills\cartoon-3d-short\`
+
+בדקו ש־`SKILL.md` נמצא ישירות בתיקיית `cartoon-3d-short`, לצד `templates` ו־`references`. תיקייה מקוננת נוספת תמנע זיהוי תקין.
+
+## יצירת הסרטון הראשון
+
+פתחו תיקייה נפרדת לסרטון, הפעילו בתוכה את Claude Code ושלחו:
+
+> השתמש בסקיל cartoon-3d-short כדי ליצור סרטון אנימציה אנכי בעברית באורך כדקה על למה גשרים מתנדנדים. בדוק קודם את הסביבה ואת התלויות, הכן תסריט עם מקורות והצג אותו לאישור. אחר כך בנה את פרויקט Remotion, הראה לי כמה פריימים לדוגמה ולבסוף ייצא MP4 עם קריינות בעברית. אל תפעיל שירות בתשלום בלי אישור שלי.
+
+**ההתקנה מוסיפה סקיל ותבניות, ולא פרויקט Remotion מוכן להרצה.** Claude צריך להכין את הפרויקט, להתקין את החבילות המתאימות, לחבר נכסים חסרים ולרשום את הקומפוזיציה. בין הכלים הנדרשים: Remotion, Three.js ו־`@remotion/three`, לצד תלויות נוספות שהקוד מייבא. אין להריץ `npm install` בשורש הסקיל ולצפות שיתקין פרויקט שלם.
+
+התהליך: בחירת נושא ומקורות → תסריט → הקלטה או קריינות → תכנון סצנות → בניית העולם והדמויות → פריימים לבדיקה → רינדור וחיבור אודיו.
+
+התוצאה המיועדת היא סרטון MP4 אנכי. תבנית האנימציה בנויה על 1080×1920 ב־30 פריימים לשנייה, עם אפשרות ייצוא בקירוב ל־1440×2560. איכות התוצאה תלויה בהתאמות ובבדיקות, ויצירת סרטון מלא לא נבדקה במסגרת התרגום הזה.
+
+## מה יש בריפו?
+
+| קובץ או תיקייה | מה יש שם |
 |---|---|
-| `SKILL.md` | The skill: the full pipeline, every rule, every fix, and the final look values |
-| `templates/bridge/` | The full source of the bridge short: world, characters, ink, lens blur, grade, story/camera |
-| `templates/audio/` | The synthesized sound: SFX, march music, the mix with ducking and loudness |
-| `templates/scripts/` | Stills, side-by-side sheets, shot merge and frame-by-frame QA helpers |
-| `references/STYLE_BIBLE.md` | The script and visual formula measured from 20 reference shorts |
-| `references/reports/` | Seven measured reports: motion, depth, textures, characters, lighting, outlines, grade |
-| `references/frames/` | 38 full-size reference frames (540x960) to compare your frames against |
-| `references/sheets/` | 20 contact sheets, one per reference short, 60 frames each (1,200 frames) |
+| [SKILL.md](SKILL.md) | הוראות העבודה של Claude בעברית |
+| [templates/bridge/](templates/bridge/) | תבנית האנימציה: עולם, דמויות, מצלמה, תאורה ועיבוד תמונה |
+| [templates/audio/](templates/audio/) | כלים ליצירת אפקטים, מוזיקה ומיקס |
+| [templates/scripts/](templates/scripts/) | כלים להפקת פריימים, השוואות ובקרת איכות |
+| [references/](references/) | חומרי עיון ומדידות ללימוד הסגנון; מסמכים טכניים באנגלית |
+| [LICENSE](LICENSE) | רישיון MIT |
 
-## Install
-1. Copy this folder to `~/.claude/skills/cartoon-3d-short/` (clone it there, or download the ZIP).
-2. You need [Remotion](https://www.remotion.dev/) with `@remotion/three`, plus Node, Python 3 and ffmpeg.
-3. In Claude Code, say: *"Use the cartoon short skill and make a short about …"*.
+שמות קבצים, פקודות ומזהי קוד נשארים באנגלית כדי לשמור על תאימות לכלים.
 
-Claude then follows `SKILL.md`: topic and facts, then script, then voice, then the shot plan in `story.ts`, then stills, then renders. Agents check your frames against the reports and the frames, and you get the final 2K render and sound mix.
+## עדכון הסקיל
 
-## Notes
-- Set `REMOTION_TMP` to a folder on a big drive. Every Remotion bundle copies `public/` (~1.3 GB) into the temp folder.
-- Story, characters and voice should always be your own. Use the references for the look, not the content.
+במק או בלינוקס:
 
-## License
-The code and docs are MIT (see `LICENSE`). The reference frames are included for style study only.
+~~~bash
+git -C ~/.claude/skills/cartoon-3d-short pull --ff-only
+~~~
+
+ב־PowerShell:
+
+~~~powershell
+git -C "$HOME/.claude/skills/cartoon-3d-short" pull --ff-only
+~~~
+
+אם שיניתם קבצים מקומית, שמרו את השינויים לפני עדכון. הפקודה לא דורסת היסטוריה שהתפצלה.
+
+## פתרון בעיות
+
+| מה קרה? | מה לעשות? |
+|---|---|
+| Claude לא מזהה את הסקיל | פתחו שיחה חדשה ובדקו את המיקום של SKILL.md. בקשו במפורש להשתמש ב־cartoon-3d-short. |
+| פקודה לא מזוהה | התקינו את הכלי הרלוונטי, בדקו שהוא נוסף ל־PATH ופתחו טרמינל חדש. |
+| חסרים קבצים, נכסים או חבילות | בקשו מ־Claude לבדוק את ייבואי התבניות ולהשלים את סביבת הפרויקט לפני הרינדור. |
+| אין קול בסרטון | בדקו שקיים מיקס אודיו ושבוצע חיבור שלו למסלול הווידאו באמצעות FFmpeg. |
+| הדיסק מתמלא | בחרו כונן עם מקום פנוי לקבצים זמניים. אל תמחקו קבצי פרויקט או תיקיות משותפות בזמן רינדור. |
+| עברית מופיעה הפוכה | בקשו טיפול בכיוון ימין־לשמאל וגופן שתומך בעברית. כתוביות מתווספות רק אם ביקשתם. |
+
+## רישיון וזכויות שימוש
+
+הקוד והתיעוד מופצים ברישיון [MIT](LICENSE). יש לשמור על הודעת זכויות היוצרים ועל הרישיון בכל הפצה כנדרש בו. נוסח הרישיון נשמר באנגלית.
+
+**תמונות העיון ודפי הפריימים נועדו ללימוד סגנון בלבד**,  רישיון הקוד אינו מבטיח זכויות שימוש מסחרי בתמונות, בקולות או בנכסים של צדדים שלישיים. צרו סיפורים, דמויות וקריינות מקוריים והשתמשו בנכסים עם רישיון מתאים.
