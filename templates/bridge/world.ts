@@ -21,8 +21,20 @@ let kitP: Promise<Kit> | null = null;
 export const loadKit = () => {
   if (!kitP) {
     const loader = new GLTFLoader();
-    kitP = Promise.all(KENNEY.map((n) => loader.loadAsync(staticFile(`bridge/kenney/${n}.glb`)).then((g) => [n, g.scene] as const).catch(() => [n, null] as const)))
-      .then((list) => Object.fromEntries(list.filter((e) => e[1]).map(([n, s]) => [n, s!])) as Kit);
+    kitP = Promise.all(KENNEY.map((n) => loader.loadAsync(staticFile(`bridge/kenney/${n}.glb`)).then((g) => [n, g.scene] as const).catch((e) => {
+      console.warn(`bridge kit: could not load ${n}.glb`, e);
+      return [n, null] as const;
+    })))
+      .then((list) => {
+        // a missing model used to vanish silently (build.ts skips unknown names): fail loudly instead, unless asked not to
+        const missing = list.filter((e) => !e[1]).map((e) => e[0]);
+        if (missing.length) {
+          const msg = `bridge kit: ${missing.length} model(s) missing under public/bridge/kenney/: ${missing.join(", ")} (see templates/bridge/ASSETS.md)`;
+          if (process.env.BRIDGE_ALLOW_MISSING_KIT !== "1") throw new Error(msg + ". Set BRIDGE_ALLOW_MISSING_KIT=1 to render without them.");
+          console.warn(msg);
+        }
+        return Object.fromEntries(list.filter((e) => e[1]).map(([n, s]) => [n, s!])) as Kit;
+      });
   }
   return kitP;
 };

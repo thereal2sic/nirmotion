@@ -2,11 +2,14 @@
 # per-section level automation relative to the voice) + synthesized SFX stem. Master gain to -15 LUFS integrated,
 # own 4x-oversampled look-ahead limiter for <= -1 dBTP, exactly 67.500 s / 48 kHz / stereo / 24-bit.
 # Writes mix.wav + stem_voice/music/sfx.wav (at mix gain, pre-limiter), cues.md (every SFX event, music map,
-# loudness report). Rendered stems are cached in _cache/ so a crash never costs a full re-render.
+# loudness report) into <project>/out/audio/. Rendered stems are cached in out/audio/_cache/, keyed by a hash of the
+# source files: a crash never costs a full re-render, and an edited cue never reuses stale audio.
+# Run from the project root (or set NIRMOTION_ROOT): the project must contain voice/voice.wav and voice/words.json.
 import os
 import sys
 import time
 import json
+import hashlib
 import subprocess
 import numpy as np
 from scipy import ndimage, signal
@@ -14,8 +17,22 @@ from dsp import (SR, ns, st, dbg, read_wav, write_wav, integrated, momentary, mo
 import timeline as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-CACHE = os.path.join(HERE, "_cache")
+ROOT = os.path.abspath(os.environ.get("NIRMOTION_ROOT", os.getcwd()))  # project folder: voice/ lives here
+OUT = os.path.join(ROOT, "out", "audio")                              # outputs stay out of the skill folder
+CACHE = os.path.join(OUT, "_cache")
+SRC_FILES = ["mix.py", "music.py", "sfx.py", "sfx_gen.py", "instruments.py", "dsp.py", "timeline.py"]
+
+
+def _src_hash():
+    """cache key: any edit to these sources invalidates the cached renders"""
+    h = hashlib.sha1()
+    for f in SRC_FILES:
+        with open(os.path.join(HERE, f), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:12]
+
+
+SRC_HASH = _src_hash()
 N = ns(T.DUR)                    # 3,240,000 samples = 67.500 s
 TARGET_LUFS = -15.0
 CEIL_DBTP = -1.2                 # limiter ceiling (spec: true peak <= -1 dBTP)
@@ -47,7 +64,7 @@ def log(*a):
 
 def cached(name, fn):
     os.makedirs(CACHE, exist_ok=True)
-    p = os.path.join(CACHE, name + ".npy")
+    p = os.path.join(CACHE, f"{name}_{SRC_HASH}.npy")
     if os.path.exists(p):
         log("cache hit", name)
         return np.load(p).astype(np.float64)
@@ -205,6 +222,7 @@ def ffmpeg_ebur(path):
 # ================================================================ main
 def main():
     t_start = time.time()
+    os.makedirs(OUT, exist_ok=True)
     words = T.words(os.path.join(ROOT, "voice", "words.json"))
     spans = speech_spans(words)
     v = load_voice()
@@ -246,20 +264,27 @@ def main():
     # ---------------- master
     mix0 = v + m + s_st
     G = TARGET_LUFS - lufs(mix0)
+    converged = False
     for it in range(5):
-        y, g3 = limiter(mix0 * dbg(G))
+        G_used = G                       # the gain this iteration's mix is rendered with
+        y, g3 = limiter(mix0 * dbg(G_used))
         L = lufs(y)
-        log(f"master iter {it}: gain {G:+.2f} dB -> {L:.2f} LUFS, TP {true_peak(y):.2f} dBTP, max GR {-20 * np.log10(g3.min()):.2f} dB")
+        log(f"master iter {it}: gain {G_used:+.2f} dB -> {L:.2f} LUFS, TP {true_peak(y):.2f} dBTP, max GR {-20 * np.log10(g3.min()):.2f} dB")
         if abs(L - TARGET_LUFS) < 0.02:
+            converged = True
             break
         G += TARGET_LUFS - L
+    if not converged:
+        log(f"WARNING: master loudness did not converge in 5 iterations (last {L:.2f} LUFS, target {TARGET_LUFS:.1f}); "
+            f"mix and stems are both rendered at {G_used:+.2f} dB, so the mix is {L - TARGET_LUFS:+.2f} LU off target")
+    G = G_used                           # mix.wav and the stems must all use the gain that y was rendered with
     y = fades(y, 0.0, 0.03)
     assert y.shape == (2, N)
     gv, gm, gs = v * dbg(G), m * dbg(G), s_st * dbg(G)
-    write_wav(os.path.join(HERE, "mix.wav"), y)
-    write_wav(os.path.join(HERE, "stem_voice.wav"), gv)
-    write_wav(os.path.join(HERE, "stem_music.wav"), gm)
-    write_wav(os.path.join(HERE, "stem_sfx.wav"), gs)
+    write_wav(os.path.join(OUT,"mix.wav"), y)
+    write_wav(os.path.join(OUT,"stem_voice.wav"), gv)
+    write_wav(os.path.join(OUT,"stem_music.wav"), gm)
+    write_wav(os.path.join(OUT,"stem_sfx.wav"), gs)
     log("wrote mix + stems")
 
     # ---------------- measure
@@ -269,7 +294,7 @@ def main():
     gr_stats = dict(max=float(grdb.max()), pct_over_0_5=float((grdb > 0.5).mean() * 100), pct_over_0_1=float((grdb > 0.1).mean() * 100))
     peaks = {k: 20 * np.log10(np.abs(x).max() + 1e-12) for k, x in (("voice", gv), ("music", gm), ("sfx", gs))}
     rows = section_table(gv, gm, gs, words)
-    eb = ffmpeg_ebur(os.path.join(HERE, "mix.wav"))
+    eb = ffmpeg_ebur(os.path.join(OUT,"mix.wav"))
     stats = dict(I=I, TP=TP, LRA=LRA, Mmax=Mmax, Smax=Smax, G=G, gr=gr_stats, peaks=peaks, v_ref=v_ref,
                  voice_I=lufs(gv), music_I=lufs(gm), sfx_I=lufs(gs), sec_gains=sec_gains)
     log(json.dumps({k: (round(v_, 2) if isinstance(v_, float) else v_) for k, v_ in stats.items() if k not in ("gr", "peaks", "sec_gains")}))
@@ -347,7 +372,7 @@ def write_cues(C, b, st_, rows, eb, v_ref, G):
         meas = c.measured if c.measured is not None else c.applied
         w(f"| {i + 1} | {c.t:.3f} | {c.t * T.FPS:.1f} | {c.name}{kind} | {c.desc} | {c.naive:+.0f} | {c.applied:+.1f} | {vI + meas:.1f} | {c.p:+.2f} |")
     w("")
-    open(os.path.join(HERE, "cues.md"), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(OUT,"cues.md"), "w", encoding="utf-8").write("\n".join(L))
 
 
 if __name__ == "__main__":
